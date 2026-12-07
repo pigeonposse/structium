@@ -7,7 +7,7 @@ export default defineConfig( {
 		projects    : [
 			{
 				test : {
-					testTimeout : 20000, // 20s
+					testTimeout : 60000, // 60s (CI runs all packages in parallel)
 					include     : [ 'src/**/*.{test,spec}.ts' ],
 					name        : 'unit',
 					environment : 'node',
