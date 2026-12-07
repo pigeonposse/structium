@@ -7,7 +7,7 @@ export default defineConfig( {
 		projects    : [
 			{
 				test : {
-					testTimeout : 20000, // 20s
+					testTimeout : 60000, // 60s (CI runs all packages in parallel)
 					include     : [ 'src/**/*.{test,spec}.ts' ],
 					name        : 'unit',
 					environment : 'node',
@@ -19,11 +19,10 @@ export default defineConfig( {
 					include     : [ 'src/**/*.{test,spec}.ts' ],
 					name        : 'browser',
 					browser     : {
-
+						enabled            : true, // important to be enabled
 						provider           : playwright(),
 						screenshotFailures : false,
 						connectTimeout     : 60000, // 60s
-						// enabled   : true,
 						headless           : true,
 						instances          : [ { browser: 'chromium' } ],
 					},

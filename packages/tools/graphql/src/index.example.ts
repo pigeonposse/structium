@@ -1,19 +1,17 @@
 import {
-	deserialize,
-	serialize,
-} from '../dist'
+	getDirFromURL, Tools,
+} from '@structium/repo-config/example'
 
-const DATA = `
+import type {
+	deserialize, serialize,
+} from '.'
+
+const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
+
+await tools.run( `
   query GetUser($id: ID!) {
     user(id: $id) {
       name
     }
   }
-`
-
-const obj = await deserialize( DATA )
-console.log( 'Deerialize' )
-console.log( obj )
-const string = await serialize( obj )
-console.log( 'Serialize' )
-console.log( string )
+` )

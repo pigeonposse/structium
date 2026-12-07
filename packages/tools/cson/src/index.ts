@@ -1,7 +1,3 @@
-import {
-	parse,
-	stringify,
-} from 'cson-parser'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type CSONData = any
@@ -14,6 +10,7 @@ export type CSONData = any
  */
 export const deserialize = async ( input: string ): Promise<CSONData> => {
 
+	const { parse } = await import( 'cson-parser' )
 	return parse( input )
 
 }
@@ -26,6 +23,7 @@ export const deserialize = async ( input: string ): Promise<CSONData> => {
  */
 export const serialize = async ( input: CSONData ): Promise<string> => {
 
+	const { stringify } = await import( 'cson-parser' )
 	return stringify( input )
 
 }

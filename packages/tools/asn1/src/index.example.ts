@@ -6,7 +6,7 @@ import type {
 	deserialize, serialize,
 } from '.'
 
-const tools              = new Tools<typeof deserialize, typeof serialize>( { packageDir: getDirFromURL( import.meta.url, '..' ) } )
+const tools              = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
 const { serialize: ser } = await tools.get()
 const encoded            = await ser( {
 	name : 'Alice',
@@ -37,4 +37,3 @@ console.log( encoded )
 // }
 // END
 // ` )
-

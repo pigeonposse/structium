@@ -1,17 +1,21 @@
 {
 	"name": "@structium/cson",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize CSON (Coffeescript Object Notation)",
+	"description": "High-performance CSON (Coffeescript Object Notation) parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
 		"css",
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/cson",
 	"bugs": {
@@ -49,13 +53,15 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
-		"@structium/repo-config": "workspace:*",
-		"cson-parser": "~4.0.9"
+		"@structium/repo-config": "workspace:*"
+	},
+	"dependencies": {
+		"cson-parser": "4.0.9"
 	},
 	"publishConfig": {
 		"access": "public",

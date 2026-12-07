@@ -30,10 +30,8 @@ export const deserialize = async <Res extends CommonObj = CommonObj>( input: str
 			validation, ...rest
 		} = options || {}
 
-		const parser    = new XMLParser( rest )
-		const validated =  SyntaxValidator.validate( input, validation )
-
-		if ( validated !== true ) throw new Error( validated.err.msg )
+		const parser = new XMLParser( rest )
+		SyntaxValidator.validate( input, validation )
 		const res = parser.parse( input )
 
 		return res as Res

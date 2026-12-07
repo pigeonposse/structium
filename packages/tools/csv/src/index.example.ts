@@ -1,18 +1,16 @@
 import {
-	deserialize,
-	serialize,
+	getDirFromURL, Tools,
+} from '@structium/repo-config/example'
+
+import type {
+	deserialize, serialize,
 } from '.'
 
-const csvData = `
+const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
+
+await tools.run( `
 name,age,city
 Alice,30,New York
 Bob,25,Los Angeles
 Charlie,35,Chicago
-`
-
-const obj = await deserialize( csvData )
-console.log( 'Deerialize' )
-console.log( obj )
-const string = await serialize( obj )
-console.log( 'Serialize' )
-console.log( string )
+` )

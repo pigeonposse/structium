@@ -1,17 +1,21 @@
 {
 	"name": "@structium/csv",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize CSV",
+	"description": "High-performance CSV parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
 		"csv",
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/csv",
 	"bugs": {
@@ -49,14 +53,14 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"csv-parse": "6.2.1",
-		"csv-stringify": "6.7.0"
+		"csv-parse": "7.0.3",
+		"csv-stringify": "6.9.0"
 	},
 	"publishConfig": {
 		"access": "public",

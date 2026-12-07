@@ -1,17 +1,21 @@
 {
 	"name": "@structium/lua",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize lua",
+	"description": "High-performance lua parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"lua",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/lua",
 	"bugs": {
@@ -55,9 +59,9 @@
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"@types/luaparse": "~0.2.13",
-		"luamin": "~1.0.4",
-		"luaparse": "~0.3.1"
+		"@types/luaparse": "0.2.13",
+		"luamin": "1.0.4",
+		"luaparse": "0.3.1"
 	},
 	"publishConfig": {
 		"access": "public",

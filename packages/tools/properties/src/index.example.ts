@@ -6,7 +6,7 @@ import type {
 	deserialize, serialize,
 } from '.'
 
-const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: getDirFromURL( import.meta.url, '..' ) } )
+const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
 
 await tools.run( `
 a = 1

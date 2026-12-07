@@ -1,6 +1,14 @@
-import * as toml from '.'
+import {
+	getDirFromURL, Tools,
+} from '@structium/repo-config/example'
 
-const DATA = `
+import type {
+	deserialize, serialize,
+} from '.'
+
+const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
+
+await tools.run( `
 name = "Alice"
 age = 30
 city = "New York"
@@ -10,11 +18,4 @@ street = "123 Main St"
 zip = "10001"
 
 hobbies = ["reading", "hiking", "painting"]
-`
-const obj    = await toml.deserialize( DATA )
-const string = await toml.serialize( obj )
-
-console.log( {
-	obj,
-	string,
-} )
+` )

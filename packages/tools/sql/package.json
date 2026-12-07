@@ -1,17 +1,21 @@
 {
 	"name": "@structium/sql",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize SQL",
+	"description": "High-performance SQL parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
 		"serialize",
-		"sql"
+		"sql",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/sql",
 	"bugs": {
@@ -49,13 +53,13 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"node-sql-parser": "~5.4.0"
+		"node-sql-parser": "5.4.0"
 	},
 	"publishConfig": {
 		"access": "public",

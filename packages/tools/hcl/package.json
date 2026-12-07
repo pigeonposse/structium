@@ -1,18 +1,22 @@
 {
 	"name": "@structium/hcl",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize hcl2 files",
+	"description": "High-performance hcl2 files parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"hcl",
 		"hcl2",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/hcl",
 	"bugs": {
@@ -50,13 +54,13 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"hcl2-parser": "~1.0.3"
+		"hcl2-parser": "1.0.3"
 	},
 	"publishConfig": {
 		"access": "public",

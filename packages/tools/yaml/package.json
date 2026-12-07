@@ -1,16 +1,20 @@
 {
 	"name": "@structium/yaml",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize YAML",
+	"description": "High-performance YAML parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
 		"serialize",
+		"stringify",
 		"yaml",
 		"yml"
 	],
@@ -50,14 +54,14 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"@types/js-yaml": "~4.0.9",
-		"js-yaml": "~5.1.0"
+		"@types/js-yaml": "4.0.9",
+		"js-yaml": "5.5.1"
 	},
 	"publishConfig": {
 		"access": "public",

@@ -1,34 +1,41 @@
 import {
-	deserialize,
-	serialize,
-} from '../dist'
+	getDirFromURL, Tools,
+} from '@structium/repo-config/example'
 
-const context = {
-	name     : 'http://schema.org/name',
-	homepage : {
-		'@id'   : 'http://schema.org/url',
-		'@type' : '@id',
+import type {
+	deserialize, serialize,
+} from '.'
+
+const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
+
+await tools.run( `
+{
+	"@context": {
+		"@vocab": "https://schema.org/"
 	},
-	image : {
-		'@id'   : 'http://schema.org/image',
-		'@type' : '@id',
-	},
-}
-
-const data = {
-	name     : 'Manu Sporny',
-	homepage : 'http://manu.sporny.org/',
-	image    : 'http://manu.sporny.org/images/manu.png',
-}
-
-const obj = await deserialize( JSON.stringify( {
-	context,
-	...data,
-} ) )
-
-console.log( 'Deerialize' )
-console.log( obj )
-
-const string = await serialize( obj, { context } )
-console.log( 'Serialize' )
-console.log( string )
+	"@type": "WebPage",
+	"breadcrumb": "Books > Marketing > JSON",
+	"mainEntity":{
+		"@type": "Book",
+		"author": "https://github.com/pigeonposse/",
+		"bookFormat": "http://schema.org/EBook",
+		"datePublished": "2015-05-01",
+		"image": "coverImage.jpg",
+		"inLanguage": "English",
+		"isbn": "00000000",
+		"name": "The Title of Book",
+		"numberOfPages": "1234",
+		"offers": {
+			"@type": "Offer",
+			"availability": "http://schema.org/InStock",
+			"price": "9.99",
+			"priceCurrency": "USD"
+		},
+		"publisher": "O'Json Publishing",
+		"aggregateRating": {
+			"@type": "AggregateRating",
+			"ratingValue": "4",
+			"reviewCount": "12"
+		}
+	}
+}` )

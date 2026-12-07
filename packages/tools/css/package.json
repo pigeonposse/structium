@@ -1,17 +1,21 @@
 {
 	"name": "@structium/css",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize css",
+	"description": "High-performance css parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
 		"css",
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/css",
 	"bugs": {
@@ -49,13 +53,14 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"postcss": "~8.5.14"
+		"@types/stylis": "4.2.7",
+		"stylis": "4.4.0"
 	},
 	"publishConfig": {
 		"access": "public",

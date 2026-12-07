@@ -1,9 +1,15 @@
-import {
-	deserialize,
-	serialize,
-} from '../dist'
 
-const csvData = `
+import {
+	getDirFromURL, Tools,
+} from '@structium/repo-config/example'
+
+import type {
+	deserialize, serialize,
+} from '.'
+
+const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
+
+await tools.run( `
 # Comments!!!
 
 # An Array with no commas!
@@ -44,11 +50,4 @@ importantFacts:
 		'''
 
 	more: 'http://cowspiracy.com/facts'
-`
-
-const obj = await deserialize( csvData )
-console.log( 'Deerialize' )
-console.log( obj )
-const string = await serialize( obj )
-console.log( 'Serialize' )
-console.log( string )
+` )

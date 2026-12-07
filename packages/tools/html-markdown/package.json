@@ -1,9 +1,11 @@
 {
 	"name": "@structium/html-markdown",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize HTML and Markdown files",
+	"description": "High-performance HTML and Markdown files parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"html",
@@ -12,9 +14,11 @@
 		"md",
 		"mdx",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/html-markdown",
 	"bugs": {
@@ -52,22 +56,22 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"rehype-document": "~7.0.3",
-		"rehype-format": "~5.0.1",
-		"rehype-parse": "~9.0.1",
-		"rehype-remark": "~10.0.1",
-		"rehype-stringify": "~10.0.1",
-		"remark-parse": "~11.0.0",
-		"remark-rehype": "~11.1.2",
-		"remark-stringify": "~11.0.0",
-		"unified": "~11.0.5",
-		"vfile-reporter": "~8.1.1"
+		"rehype-document": "7.0.3",
+		"rehype-format": "5.0.1",
+		"rehype-parse": "9.0.1",
+		"rehype-remark": "10.0.1",
+		"rehype-stringify": "10.0.1",
+		"remark-parse": "11.0.0",
+		"remark-rehype": "11.1.2",
+		"remark-stringify": "11.0.0",
+		"unified": "11.0.5",
+		"vfile-reporter": "8.1.1"
 	},
 	"publishConfig": {
 		"access": "public",

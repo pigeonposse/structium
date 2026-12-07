@@ -1,17 +1,21 @@
 {
 	"name": "@structium/jsonld",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize JSON-LD",
+	"description": "High-performance JSON-LD parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"json",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/jsonld",
 	"bugs": {
@@ -49,14 +53,14 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"@types/jsonld": "~1.5.15",
-		"jsonld": "~9.0.0"
+		"@types/jsonld": "1.5.15",
+		"jsonld": "9.0.0"
 	},
 	"publishConfig": {
 		"access": "public",

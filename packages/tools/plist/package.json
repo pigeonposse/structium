@@ -1,17 +1,21 @@
 {
 	"name": "@structium/plist",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize plist",
+	"description": "High-performance plist parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"plist",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/plist",
 	"bugs": {
@@ -54,7 +58,7 @@
 		"test": "vitest run"
 	},
 	"devDependencies": {
-		"@plist/plist": "~1.0.0",
+		"@plist/plist": "1.0.0",
 		"@structium/repo-config": "workspace:*"
 	},
 	"publishConfig": {

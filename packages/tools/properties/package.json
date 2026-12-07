@@ -1,18 +1,22 @@
 {
 	"name": "@structium/properties",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize java .properties files",
+	"description": "High-performance java .properties files parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"java",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
 		"properties",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/properties",
 	"bugs": {
@@ -56,7 +60,7 @@
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"properties": "~1.2.1"
+		"properties": "1.2.1"
 	},
 	"publishConfig": {
 		"access": "public",

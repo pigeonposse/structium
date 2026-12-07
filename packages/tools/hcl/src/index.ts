@@ -1,9 +1,16 @@
 
-export const deserialize = async ( input: string ) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Value = any
 
-	const { parseToObject } = await import( 'hcl2-parser' )
+export const deserialize = async ( input: string ): Promise<Value> => {
 
-	return await parseToObject( input )
+	const { default: hcl } = await import( 'hcl2-parser' )
+	return await hcl.parseToObject( input )
 
 }
 
+export const serialize = async ( input: Value ): Promise<string> => {
+
+	return JSON.stringify( input )
+
+}

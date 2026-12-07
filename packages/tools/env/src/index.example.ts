@@ -1,14 +1,15 @@
-import * as env from '.'
+import {
+	getDirFromURL, Tools,
+} from '@structium/repo-config/example'
 
-const DATA = `
+import type {
+	deserialize, serialize,
+} from '.'
+
+const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
+
+await tools.run( `
 NUMBER=2
 STRING = "hello"
 BOOLEAN = true
-`
-const obj    = await env.deserialize( DATA )
-const string = await env.serialize( obj )
-
-console.log( {
-	obj,
-	string,
-} )
+` )
