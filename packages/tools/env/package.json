@@ -1,17 +1,21 @@
 {
 	"name": "@structium/env",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize .env files",
+	"description": "High-performance .env files parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"env",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/env",
 	"bugs": {
@@ -49,7 +53,7 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},

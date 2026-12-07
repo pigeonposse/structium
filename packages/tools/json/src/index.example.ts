@@ -1,13 +1,14 @@
+
 import {
-	deserialize,
-	serialize,
-} from '.'
+	getDirFromURL, Tools,
+} from '@structium/repo-config/example'
+
 import pkg from '../package.json'
 
-const string = await serialize( pkg )
-console.log( 'Serialize' )
-console.log( string )
-const obj = await deserialize( string )
-console.log( 'Deerialize' )
-console.log( obj )
+import type {
+	deserialize, serialize,
+} from '.'
 
+const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
+
+await tools.run( JSON.stringify( pkg ) )

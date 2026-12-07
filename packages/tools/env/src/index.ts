@@ -72,7 +72,7 @@ export const deserialize = async <Res extends EnvData>( input: string ): Promise
 	catch ( error ) {
 
 		// @ts-ignore
-		throw new Error( `Error parsing env content: ${error.message}` )
+		throw new Error( `Error parsing env content: ${error.message}`, { cause: error } )
 
 	}
 

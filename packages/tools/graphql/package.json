@@ -1,17 +1,21 @@
 {
 	"name": "@structium/graphql",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize graphQL",
+	"description": "High-performance graphQL parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"graphql",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/graphql",
 	"bugs": {
@@ -49,13 +53,13 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"graphql": "~16.14.0"
+		"graphql": "17.1.0"
 	},
 	"publishConfig": {
 		"access": "public",

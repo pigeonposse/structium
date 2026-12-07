@@ -1,17 +1,21 @@
 {
 	"name": "@structium/javascript",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize javascript",
+	"description": "High-performance javascript parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"javascript",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/javascript",
 	"bugs": {
@@ -49,14 +53,14 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"acorn": "~8.17.0",
-		"astring": "~1.9.0"
+		"acorn": "8.19.0",
+		"astring": "1.9.0"
 	},
 	"publishConfig": {
 		"access": "public",

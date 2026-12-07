@@ -3,14 +3,18 @@
 	"version": "0.0.8",
 	"description": "All in one structium packages. Serialize and deserialize any data structure",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/aio",
 	"bugs": {
@@ -37,43 +41,54 @@
 		".": {
 			"import": {
 				"types": "./dist/index.d.ts",
-				"default": "./dist/index.mjs"
+				"default": "./dist/index.js"
 			}
 		}
 	},
-	"main": "dist/index.mjs",
-	"module": "dist/index.mjs",
+	"main": "dist/index.js",
+	"module": "dist/index.js",
 	"types": "dist/index.d.ts",
 	"files": [
 		"dist"
 	],
 	"scripts": {
-		"build": "unbuild",
-		"build:all": "pnpm dlx @vercel/ncc build src/index.ts --out dist --minify -C --transpile-only",
+		"build": "pnpm build:tools && pnpm build:lib",
+		"build:lib": "tsup",
+		"build:tools": "dovenv build-tools --silent",
 		"dev": "node examples/index.js",
 		"test": "vitest run"
 	},
 	"dependencies": {
 		"@structium/asn1": "workspace:*",
+		"@structium/ass": "workspace:*",
+		"@structium/bash": "workspace:*",
 		"@structium/cson": "workspace:*",
 		"@structium/css": "workspace:*",
 		"@structium/csv": "workspace:*",
 		"@structium/env": "workspace:*",
 		"@structium/graphql": "workspace:*",
+		"@structium/graphviz": "workspace:*",
+		"@structium/handlebars": "workspace:*",
+		"@structium/hcl": "workspace:*",
+		"@structium/hjson": "workspace:*",
 		"@structium/html-markdown": "workspace:*",
 		"@structium/ini": "workspace:*",
 		"@structium/javascript": "workspace:*",
 		"@structium/json": "workspace:*",
 		"@structium/jsonld": "workspace:*",
+		"@structium/kdl": "workspace:*",
 		"@structium/lua": "workspace:*",
 		"@structium/mermaid": "workspace:*",
+		"@structium/php": "workspace:*",
 		"@structium/plist": "workspace:*",
 		"@structium/properties": "workspace:*",
+		"@structium/python": "workspace:*",
 		"@structium/sql": "workspace:*",
 		"@structium/srt": "workspace:*",
 		"@structium/svg": "workspace:*",
 		"@structium/toml": "workspace:*",
 		"@structium/typescript": "workspace:*",
+		"@structium/vtt": "workspace:*",
 		"@structium/xml": "workspace:*",
 		"@structium/yaml": "workspace:*"
 	},

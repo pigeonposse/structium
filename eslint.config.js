@@ -25,5 +25,15 @@ const config = setConfig(
 	},
 )
 
-export default config
+export default [
+	...config,
+	{
+		files : [ 'packages/core/package.json' ],
+		rules : {
+			// The workspace schema requires `publishConfig.access`, even for the
+			// unscoped `structium` package.
+			'package-json/no-redundant-publishConfig' : 'off',
+		},
+	},
+]
 

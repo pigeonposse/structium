@@ -1,16 +1,20 @@
 {
 	"name": "@structium/typescript",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize typescript code (TS)",
+	"description": "High-performance typescript code (TS) parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
 		"serialize",
+		"stringify",
 		"typescript"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/typescript",
@@ -49,15 +53,15 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"@sveltejs/acorn-typescript": "~1.0.9",
-		"acorn": "~8.16.0",
-		"astring": "~1.9.0"
+		"@sveltejs/acorn-typescript": "1.0.13",
+		"acorn": "8.19.0",
+		"astring": "1.9.0"
 	},
 	"publishConfig": {
 		"access": "public",

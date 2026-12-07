@@ -1,16 +1,20 @@
 {
 	"name": "structium",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize any data structure",
+	"description": "High-performance any data structure parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/core",
 	"bugs": {
@@ -35,7 +39,7 @@
 	"type": "module",
 	"exports": {
 		".": {
-			"types": "./dist/index.d.mts",
+			"types": "./dist/index.d.ts",
 			"default": "./dist/index.mjs"
 		}
 	},
@@ -47,17 +51,17 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "unbuild",
+		"build": "tsup",
 		"dev": "pnpx tsx src/bin.ts",
 		"example": "run(){ pnpx tsx examples/\"${@:1}\"/bin.ts; }; run $@",
 		"test": "vitest run -r src --passWithNoTests"
 	},
 	"dependencies": {
-		"@clippium/color": "~1.0.4",
-		"@clippium/preset-colored": "~1.0.4",
-		"@clippium/preset-config": "~1.0.4",
+		"@clippium/color": "1.0.5",
+		"@clippium/preset-colored": "1.0.5",
+		"@clippium/preset-config": "1.0.5",
 		"@structium/aio": "workspace:*",
-		"clippium": "~1.0.4"
+		"clippium": "1.0.5"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*"

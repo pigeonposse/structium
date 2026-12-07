@@ -1,16 +1,20 @@
 {
 	"name": "@structium/svg",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize SVG",
+	"description": "High-performance SVG parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
 		"serialize",
+		"stringify",
 		"svg",
 		"vector"
 	],
@@ -50,13 +54,13 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"svgson": "~5.3.1"
+		"svgson": "5.3.1"
 	},
 	"publishConfig": {
 		"access": "public",

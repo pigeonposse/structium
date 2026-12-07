@@ -1,11 +1,8 @@
-import {
-	expand,
-	compact,
-} from 'jsonld'
+import jsonld from 'jsonld'
 
-export type AST = Awaited<ReturnType<typeof expand>>
-export type DeserializeOptions = Parameters<typeof expand>[1]
-export type SerializeOptions = Parameters<typeof compact>[2] & { context?: Parameters<typeof compact>[1] }
+export type AST = Awaited<ReturnType<typeof jsonld.expand>>
+export type DeserializeOptions = Parameters<typeof jsonld.expand>[1]
+export type SerializeOptions = Parameters<typeof jsonld.compact>[2] & { context?: Parameters<typeof jsonld.compact>[1] }
 
 /**
  * Deserialize a JSON-LD string into an expanded AST.
@@ -20,7 +17,8 @@ export const deserialize = async (
 ): Promise<AST> => {
 
 	const json = JSON.parse( input )
-	return await expand( json, options )
+	const res  = await jsonld.expand( json, options )
+	return res
 
 }
 
@@ -39,7 +37,7 @@ export const serialize = async (
 	const {
 		context, ...rest
 	} = options || {}
-	const compacted = await compact( input, context || {}, rest )
+	const compacted = await jsonld.compact( input, context || {}, rest )
 	return JSON.stringify( compacted, null, 2 )
 
 }

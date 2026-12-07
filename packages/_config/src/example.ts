@@ -1,7 +1,9 @@
 
 import {
 	getDirFromURL,
-	IS_TEST, resolve,
+	IS_BROWSER,
+	IS_TEST,
+	join,
 } from './_shared'
 
 import type {
@@ -42,10 +44,10 @@ export class Tools<D extends Func, S extends Func> {
 	async get( ) {
 
 		const baseDir      = this.props?.packageDir || process.cwd()
-		const targetPath   = IS_TEST ? './dist/index.js' : './src/index.ts'
-		const absolutePath = resolve( baseDir, targetPath )
+		const targetPath   = IS_TEST || IS_BROWSER ? './dist/index.js' : './src/index.ts'
+		const absolutePath = await join( baseDir, targetPath )
 
-		return await import( absolutePath ) as {
+		return await import( /* @vite-ignore */ absolutePath ) as {
 			deserialize : D
 			serialize   : S
 		}

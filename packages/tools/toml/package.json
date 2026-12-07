@@ -1,16 +1,20 @@
 {
 	"name": "@structium/toml",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize TOML",
+	"description": "High-performance TOML parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
 		"serialize",
+		"stringify",
 		"tml",
 		"toml"
 	],
@@ -50,13 +54,13 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node ./build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"smol-toml": "~1.6.1"
+		"smol-toml": "1.9.1"
 	},
 	"publishConfig": {
 		"access": "public",

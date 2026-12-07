@@ -19,11 +19,10 @@ export default defineConfig( {
 					include     : [ 'src/**/*.{test,spec}.ts' ],
 					name        : 'browser',
 					browser     : {
-
+						enabled            : true, // important to be enabled
 						provider           : playwright(),
 						screenshotFailures : false,
 						connectTimeout     : 60000, // 60s
-						// enabled   : true,
 						headless           : true,
 						instances          : [ { browser: 'chromium' } ],
 					},

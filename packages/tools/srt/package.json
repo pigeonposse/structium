@@ -1,17 +1,21 @@
 {
 	"name": "@structium/srt",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize SRT files",
+	"description": "High-performance SRT files parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
 		"serialize",
 		"srt",
+		"stringify",
 		"subtitle"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/srt",
@@ -50,13 +54,13 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "node build.js",
+		"build": "tsup",
 		"dev": "pnpm dlx tsx src/index.example.ts",
 		"test": "vitest run"
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"srt-parser-2": "~1.2.3"
+		"srt-parser-2": "1.2.3"
 	},
 	"publishConfig": {
 		"access": "public",

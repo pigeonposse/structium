@@ -1,12 +1,11 @@
 import {
 	parse, stringify,
+} from './lib/index'
 // @ts-ignore
-} from 'properties'
+import { type CommonObj } from '../../_shared'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any
-// @ts-ignore
-import { type CommonObj } from '../../_shared'
 
 type DeserializeOptions = {
 
@@ -87,7 +86,8 @@ export const deserialize = async <Res extends CommonObj = CommonObj>( content: s
 	if ( options.namespaces === undefined ) options.namespaces = true
 	if ( !options.separators ) options.separators = [ '=', ':' ]
 	if ( !options.comments ) options.comments = [ '#', '!' ]
-
+	// // @ts-ignore
+	// const { default: parse } = await import( 'properties/lib/read.js' )
 	return parse( content, options ) as Res
 
 }
@@ -138,6 +138,13 @@ const flatten = ( obj: Any, prefix = '' ) => {
  * @returns {Promise<string>}           A promise that resolves to the properties string representation of the object.
  */
 
-export const serialize = async <Content extends CommonObj = CommonObj>( content: Content, options?: SerializeOptions ) =>
-	await stringify( flatten( content ), options )
+export const serialize = async <Content extends CommonObj = CommonObj>( content: Content, options?: SerializeOptions ) => {
+
+	// @ts-ignore
+	// const { default: stringify } = await import( 'properties/lib/write.js' )
+
+	const res = await stringify( flatten( content ), options )
+	return res
+
+}
 

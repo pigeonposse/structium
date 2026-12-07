@@ -1,17 +1,21 @@
 {
 	"name": "@structium/asn1",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize asn1",
+	"description": "High-performance asn1 parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
 		"asn1",
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/asn1",
 	"bugs": {
@@ -55,7 +59,7 @@
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"asn1js": "~3.0.10"
+		"asn1js": "3.1.0"
 	},
 	"publishConfig": {
 		"access": "public",

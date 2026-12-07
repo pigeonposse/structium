@@ -1,0 +1,68 @@
+{
+	"name": "@structium/kdl",
+	"version": "0.0.8",
+	"description": "High-performance KDL parser, stringify, serialize, deserialize, encoder, and decoder for js",
+	"keywords": [
+		"decoder",
+		"deserialize",
+		"encoder",
+		"files",
+		"format",
+		"kdl",
+		"library",
+		"node",
+		"parser",
+		"pigeonposse",
+		"pp",
+		"serialize",
+		"stringify"
+	],
+	"homepage": "https://structium.pigeonposse.com/guide/kdl",
+	"bugs": {
+		"url": "https://github.com/pigeonposse/structium/issues",
+		"email": "dev@pigeonposse.com"
+	},
+	"repository": {
+		"type": "https",
+		"url": "https://github.com/pigeonposse/structium/",
+		"directory": "packages/tools/kdl"
+	},
+	"funding": {
+		"type": "individual",
+		"url": "https://pigeonposse.com/?popup=donate"
+	},
+	"license": "MIT",
+	"author": {
+		"name": "Angelo",
+		"email": "angelo@pigeonposse.com",
+		"url": "https://github.com/angelespejo"
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			}
+		}
+	},
+	"main": "dist/index.js",
+	"module": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsup",
+		"dev": "pnpm dlx tsx src/index.example.ts",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@structium/repo-config": "workspace:*",
+		"kdljs": "0.3.0"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	}
+}

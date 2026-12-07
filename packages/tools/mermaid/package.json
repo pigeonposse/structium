@@ -1,17 +1,21 @@
 {
 	"name": "@structium/mermaid",
 	"version": "0.0.8",
-	"description": "Serialize and deserialize mermaid",
+	"description": "High-performance mermaid parser, stringify, serialize, deserialize, encoder, and decoder for js",
 	"keywords": [
+		"decoder",
 		"deserialize",
+		"encoder",
 		"files",
 		"format",
 		"library",
 		"mermaid",
 		"node",
+		"parser",
 		"pigeonposse",
 		"pp",
-		"serialize"
+		"serialize",
+		"stringify"
 	],
 	"homepage": "https://structium.pigeonposse.com/guide/mermaid",
 	"bugs": {
@@ -55,7 +59,7 @@
 	},
 	"devDependencies": {
 		"@structium/repo-config": "workspace:*",
-		"mermaid-ast": "~0.8.2"
+		"mermaid-ast": "0.8.2"
 	},
 	"publishConfig": {
 		"access": "public",

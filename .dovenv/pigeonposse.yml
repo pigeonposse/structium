@@ -4,7 +4,9 @@
 web:
   structium:
     name: structium
-    desc: Serialize and deserialize any data structure in any environment
+    desc: >-
+      High-performance any data structure in any environment parser, stringify,
+      serialize, deserialize, encoder, and decoder for js
     homepage: https://structium.pigeonposse.com
     type:
       - library

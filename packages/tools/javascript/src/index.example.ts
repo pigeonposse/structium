@@ -1,18 +1,16 @@
 import {
-	deserialize,
-	serialize,
-} from '.' // '../dist/index.js'
+	getDirFromURL, Tools,
+} from '@structium/repo-config/example'
 
-const code = `
+import type {
+	deserialize, serialize,
+} from '.'
+
+const tools = new Tools<typeof deserialize, typeof serialize>( { packageDir: await getDirFromURL( import.meta.url, '..' ) } )
+
+await tools.run( `
 const x = 42
 function greet(name) {
   return \`Hello, \${name}!\`
 }
-`
-
-const ast = await deserialize( code )
-
-console.log( '🧠 AST:', ast.body )
-
-const generated = await serialize( ast )
-console.log( '🔄 Reconstructed code:\n', generated )
+` )

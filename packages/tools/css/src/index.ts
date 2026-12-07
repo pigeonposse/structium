@@ -1,27 +1,29 @@
-import postcss, { Root } from 'postcss'
+import {
+	compile, serialize as serializeCSS, stringify, Element,
+} from 'stylis'
 
-export type CSSAST = Root
+export type CSSAST = Element[]
 
 /**
- * Deserialize a CSS string into a PostCSS AST.
+ * Deserialize a CSS string into AST.
  *
  * @param   {string}          input - CSS source string
- * @returns {Promise<CSSAST>}       Parsed CSS AST (PostCSS Root node)
+ * @returns {Promise<CSSAST>}       Parsed CSS AST
  */
 export const deserialize = async ( input: string ): Promise<CSSAST> => {
 
-	return postcss.parse( input )
+	return compile( input )
 
 }
 
 /**
- * Serialize a PostCSS AST back into a CSS string.
+ * Serialize a AST back into a CSS string.
  *
- * @param   {CSSAST}          input - PostCSS Root node
+ * @param   {CSSAST}          input - Parsed CSS AST
  * @returns {Promise<string>}       CSS string
  */
 export const serialize = async ( input: CSSAST ): Promise<string> => {
 
-	return input.toString()
+	return serializeCSS( input, stringify )
 
 }
